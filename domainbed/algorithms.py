@@ -232,7 +232,7 @@ class PTG_sim(Algorithm):
             omega_ = [i[name] for i in state_list]
             del omega_[0]
             mu = torch.mean(torch.stack(omega_), dim=0)
-            rho = torch.std(torch.stack(omega_), dim=0)/mu
+            rho = torch.std(torch.stack(omega_), dim=0)/(torch.abs(mu)+1e-16)
             mu = (rho<=self.mask_value)*mu
             state_list[0][name] = mu
             dp_count += torch.sum(rho>self.mask_value).cpu().numpy()
